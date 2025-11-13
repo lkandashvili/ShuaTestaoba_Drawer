@@ -1,4 +1,4 @@
-import React, { createContext, useState, useContext } from "react";
+import React, { createContext, useContext, useState } from "react";
 
 const FavouritesContext = createContext();
 
@@ -8,11 +8,8 @@ export const FavouritesProvider = ({ children }) => {
   const toggleFavourite = (product) => {
     setFavourites((prev) => {
       const exists = prev.find((p) => p.id === product.id);
-      if (exists) {
-        return prev.filter((p) => p.id !== product.id);
-      } else {
-        return [...prev, product];
-      }
+      if (exists) return prev.filter((p) => p.id !== product.id);
+      return [...prev, product];
     });
   };
 

@@ -1,11 +1,15 @@
 import { Drawer } from "expo-router/drawer";
 import { FavouritesProvider } from "./context/FavouritesContext";
-import { useFavourites } from "./context/FavouritesContext";
 
 export default function RootLayout() {
   return (
     <FavouritesProvider>
-      <Drawer screenOptions={{ drawerActiveTintColor: "red" }}>
+      <Drawer
+        screenOptions={{
+          drawerActiveTintColor: "tomato",
+          headerTitleAlign: "center",
+        }}
+      >
         <Drawer.Screen
           name="index"
           options={{
@@ -20,6 +24,25 @@ export default function RootLayout() {
             title: "Favourites",
           }}
         />
+
+        <Drawer.Screen
+          name="alert"
+          options={{
+            drawerLabel: "Alert",
+            title: "Alert",
+          }}
+        />
+
+        <Drawer.Screen
+          name="info"
+          options={{
+            drawerLabel: "System info",
+            title: "Info",
+          }}
+        />
+
+        
+
       </Drawer>
     </FavouritesProvider>
   );
